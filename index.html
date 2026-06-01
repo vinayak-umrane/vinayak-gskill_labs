@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event Schedule</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-container label {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .search-container select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            width: 200px;
+        }
+        .schedule-item {
+            background-color: #e9f7ff;
+            border-left: 5px solid #007bff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        .schedule-item.break {
+            background-color: #f0f0f0;
+            border-left-color: #6c757d;
+        }
+        .schedule-item.transition {
+            background-color: #f8f9fa;
+            border-left-color: #ffc107;
+            font-style: italic;
+        }
+        .schedule-time {
+            font-weight: bold;
+            color: #0056b3;
+            margin-bottom: 5px;
+        }
+        .schedule-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #007bff;
+        }
+        .schedule-speakers, .schedule-category {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 3px;
+        }
+        .schedule-description {
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        .category-tag {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tech Talks Event Schedule</h1>
+        <div class="search-container">
+            <label for="categoryFilter">Filter by Category:</label>
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="AI">AI</option><option value="Software Engineering">Software Engineering</option><option value="Future Tech">Future Tech</option><option value="Cloud">Cloud</option><option value="Architecture">Architecture</option><option value="DevOps">DevOps</option><option value="UI/UX">UI/UX</option><option value="Design">Design</option><option value="Frontend">Frontend</option><option value="Security">Security</option><option value="Cybersecurity">Cybersecurity</option><option value="Best Practices">Best Practices</option><option value="Data Science">Data Science</option><option value="Python">Python</option><option value="Machine Learning">Machine Learning</option><option value="WebAssembly">WebAssembly</option><option value="Performance">Performance</option><option value="Emerging Tech">Emerging Tech</option>
+            </select>
+        </div>
+        <div id="schedule">
+            <!-- Schedule items will be rendered here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const talksData = [
+  {
+    "title": "The Future of AI in Software Development",
+    "speakers": [
+      "Dr. Ada Lovelace"
+    ],
+    "category": [
+      "AI",
+      "Software Engineering",
+      "Future Tech"
+    ],
+    "description": "Exploring the transformative role of Artificial Intelligence in modern software development, from automated code generation to intelligent debugging systems.",
+    "duration": 60
+  },
+  {
+    "title": "Mastering Cloud-Native Architectures",
+    "speakers": [
+      "Mr. Alan Turing"
+    ],
+    "category": [
+      "Cloud",
+      "Architecture",
+      "DevOps"
+    ],
+    "description": "A deep dive into designing and implementing scalable and resilient cloud-native applications using Kubernetes, microservices, and serverless functions.",
+    "duration": 60
+  },
+  {
+    "title": "Effective UI/UX Design for Developers",
+    "speakers": [
+      "Ms. Grace Hopper",
+      "Mr. Tim Berners-Lee"
+    ],
+    "category": [
+      "UI/UX",
+      "Design",
+      "Frontend"
+    ],
+    "description": "Bridging the gap between design and development: practical strategies and tools for creating intuitive and engaging user interfaces.",
+    "duration": 60
+  },
+  {
+    "title": "Cybersecurity Essentials for Modern Applications",
+    "speakers": [
+      "Dr. John von Neumann"
+    ],
+    "category": [
+      "Security",
+      "Cybersecurity",
+      "Best Practices"
+    ],
+    "description": "Understanding common vulnerabilities and implementing robust security practices to protect web and mobile applications from emerging threats.",
+    "duration": 60
+  },
+  {
+    "title": "Data Science with Python: From Analysis to Deployment",
+    "speakers": [
+      "Ms. Katherine Johnson"
+    ],
+    "category": [
+      "Data Science",
+      "Python",
+      "Machine Learning"
+    ],
+    "description": "A comprehensive guide to leveraging Python for data analysis, machine learning model development, and deploying data-driven solutions.",
+    "duration": 60
+  },
+  {
+    "title": "The Power of WebAssembly Beyond the Browser",
+    "speakers": [
+      "Dr. Vinton Cerf"
+    ],
+    "category": [
+      "WebAssembly",
+      "Performance",
+      "Emerging Tech"
+    ],
+    "description": "Discovering the potential of WebAssembly as a high-performance runtime for diverse environments, including server-side, IoT, and desktop applications.",
+    "duration": 60
+  }
+];
+        const eventSchedule = [
+  {
+    "type": "talk",
+    "title": "The Future of AI in Software Development",
+    "speakers": [
+      "Dr. Ada Lovelace"
+    ],
+    "category": [
+      "AI",
+      "Software Engineering",
+      "Future Tech"
+    ],
+    "description": "Exploring the transformative role of Artificial Intelligence in modern software development, from automated code generation to intelligent debugging systems.",
+    "duration": 60,
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "type": "transition",
+    "title": "Transition",
+    "startTime": "11:00 AM",
+    "endTime": "11:10 AM"
+  },
+  {
+    "type": "talk",
+    "title": "Mastering Cloud-Native Architectures",
+    "speakers": [
+      "Mr. Alan Turing"
+    ],
+    "category": [
+      "Cloud",
+      "Architecture",
+      "DevOps"
+    ],
+    "description": "A deep dive into designing and implementing scalable and resilient cloud-native applications using Kubernetes, microservices, and serverless functions.",
+    "duration": 60,
+    "startTime": "11:10 AM",
+    "endTime": "12:10 PM"
+  },
+  {
+    "type": "transition",
+    "title": "Transition",
+    "startTime": "12:10 PM",
+    "endTime": "12:20 PM"
+  },
+  {
+    "type": "break",
+    "title": "Lunch Break",
+    "startTime": "12:20 PM",
+    "endTime": "01:20 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Effective UI/UX Design for Developers",
+    "speakers": [
+      "Ms. Grace Hopper",
+      "Mr. Tim Berners-Lee"
+    ],
+    "category": [
+      "UI/UX",
+      "Design",
+      "Frontend"
+    ],
+    "description": "Bridging the gap between design and development: practical strategies and tools for creating intuitive and engaging user interfaces.",
+    "duration": 60,
+    "startTime": "01:20 PM",
+    "endTime": "02:20 PM"
+  },
+  {
+    "type": "transition",
+    "title": "Transition",
+    "startTime": "02:20 PM",
+    "endTime": "02:30 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Cybersecurity Essentials for Modern Applications",
+    "speakers": [
+      "Dr. John von Neumann"
+    ],
+    "category": [
+      "Security",
+      "Cybersecurity",
+      "Best Practices"
+    ],
+    "description": "Understanding common vulnerabilities and implementing robust security practices to protect web and mobile applications from emerging threats.",
+    "duration": 60,
+    "startTime": "02:30 PM",
+    "endTime": "03:30 PM"
+  },
+  {
+    "type": "transition",
+    "title": "Transition",
+    "startTime": "03:30 PM",
+    "endTime": "03:40 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Data Science with Python: From Analysis to Deployment",
+    "speakers": [
+      "Ms. Katherine Johnson"
+    ],
+    "category": [
+      "Data Science",
+      "Python",
+      "Machine Learning"
+    ],
+    "description": "A comprehensive guide to leveraging Python for data analysis, machine learning model development, and deploying data-driven solutions.",
+    "duration": 60,
+    "startTime": "03:40 PM",
+    "endTime": "04:40 PM"
+  },
+  {
+    "type": "transition",
+    "title": "Transition",
+    "startTime": "04:40 PM",
+    "endTime": "04:50 PM"
+  },
+  {
+    "type": "talk",
+    "title": "The Power of WebAssembly Beyond the Browser",
+    "speakers": [
+      "Dr. Vinton Cerf"
+    ],
+    "category": [
+      "WebAssembly",
+      "Performance",
+      "Emerging Tech"
+    ],
+    "description": "Discovering the potential of WebAssembly as a high-performance runtime for diverse environments, including server-side, IoT, and desktop applications.",
+    "duration": 60,
+    "startTime": "04:50 PM",
+    "endTime": "05:50 PM"
+  }
+];
+
+        function renderSchedule(filterCategory = 'all') {
+            const scheduleContainer = document.getElementById('schedule');
+            scheduleContainer.innerHTML = ''; // Clear previous schedule
+
+            eventSchedule.forEach(item => {
+                if (item.type === 'talk') {
+                    const categories = item.category.map(cat => cat.toLowerCase());
+                    if (filterCategory === 'all' || categories.includes(filterCategory.toLowerCase())) {
+                        const talkElement = document.createElement('div');
+                        talkElement.className = 'schedule-item talk';
+                        talkElement.innerHTML = `
+                            <div class="schedule-time">${item.startTime} - ${item.endTime}</div>
+                            <div class="schedule-title">${item.title}</div>
+                            <div class="schedule-speakers"><strong>Speaker(s):</strong> ${item.speakers.join(', ')}</div>
+                            <div class="schedule-category">
+                                ${item.category.map(cat => `<span class="category-tag">${cat}</span>`).join('')}
+                            </div>
+                            <div class="schedule-description">${item.description}</div>
+                        `;
+                        scheduleContainer.appendChild(talkElement);
+                    }
+                } else if (item.type === 'break' || item.type === 'transition') {
+                    // Always show breaks and transitions, they are not searchable by category
+                    const breakElement = document.createElement('div');
+                    breakElement.className = `schedule-item ${item.type}`;
+                    breakElement.innerHTML = `
+                        <div class="schedule-time">${item.startTime} - ${item.endTime}</div>
+                        <div class="schedule-title">${item.title}</div>
+                    `;
+                    scheduleContainer.appendChild(breakElement);
+                }
+            });
+        }
+
+        // Initial render
+        renderSchedule();
+
+        // Add event listener for category filter
+        document.getElementById('categoryFilter').addEventListener('change', (event) => {
+            renderSchedule(event.target.value);
+        });
+    </script>
+</body>
+</html>
